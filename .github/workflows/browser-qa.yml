@@ -1,0 +1,19 @@
+name: Temporary browser review
+on: [push]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --prefix /tmp/zookie-qa playwright
+      - run: /tmp/zookie-qa/node_modules/.bin/playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8000 > /tmp/zookie-server.log 2>&1 &
+          node work/browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-screenshots
+          path: /tmp/zookie-shots/
