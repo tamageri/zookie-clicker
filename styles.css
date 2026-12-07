@@ -56,10 +56,10 @@ h2, h3 { font: 14px/1.5 var(--pixel); text-transform: uppercase; }
 .score output { display: block; margin: 3px 0 8px; font: clamp(19px, 2.7vw, 39px)/1.4 var(--pixel); color: var(--yellow); overflow-wrap: anywhere; }
 .rates { display: flex; flex-wrap: wrap; gap: 6px 22px; color: var(--cream); font-size: 13px; }
 .stage { --tile: #302a52; min-height: 220px; height: clamp(220px, 24vw, 330px); margin: 11px 0 13px; border: 2px solid var(--ink); position: relative; display: grid; place-items: center; }
-#portrait { display: block; width: min(74%, 278px); aspect-ratio: 1; padding: 0; background: var(--ink); border: 6px solid var(--yellow); box-shadow: 7px 7px var(--ink); transition: transform .12s; touch-action: manipulation; }
+#portrait { position: relative; display: block; width: min(74%, 278px); aspect-ratio: 1; padding: 0; background: var(--ink); border: 6px solid var(--yellow); box-shadow: 7px 7px var(--ink); transition: transform .12s; touch-action: manipulation; }
 #portrait:hover { transform: scale(1.025); }
 #portrait:active { transform: translate(3px, 3px) scale(.98); }
-#portrait img { width: 100%; height: 100%; display: block; object-fit: cover; }
+#portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .spark, #pop { position: absolute; font: 23px var(--pixel); pointer-events: none; }
 .spark.pink { left: 6%; top: 14%; color: var(--pink); }
 .spark.cyan { right: 7%; bottom: 9%; color: var(--cyan); }
@@ -74,7 +74,7 @@ h2, h3 { font: 14px/1.5 var(--pixel); text-transform: uppercase; }
 #upgrades { display: grid; gap: 7px; }
 .upgrade { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto 75px; align-items: center; gap: 9px; min-height: 70px; padding: 6px 10px 6px 7px; background: var(--lavender); border: 2px solid var(--ink); box-shadow: inset 0 3px white; }
 .sprite { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--dark); }
-.upgrade strong { display: block; font-weight: 400; line-height: 1.25; }
+.upgrade strong { overflow-wrap: anywhere; display: block; font-weight: 400; line-height: 1.25; }
 .upgrade small, .achievement small { display: block; font-size: 12px; }
 .upgrade .arcade { min-height: 40px; }
 .upgrade .arcade[aria-disabled="true"] { background: #ebd78c; }
@@ -94,7 +94,7 @@ figcaption { text-transform: uppercase; font-size: 10px; line-height: 1.4; margi
 .achievement b { font-size: 12px; font-weight: 400; }
 #next-secret { margin-top: 16px; font-size: 11px; text-transform: uppercase; }
 footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 13px 4px 0; color: var(--cyan); font-size: 12px; }
-#status { position: fixed; right: 15px; bottom: 15px; max-width: calc(100vw - 30px); padding: 10px 14px; border: 2px solid var(--ink); box-shadow: 4px 4px var(--ink); background: var(--cyan); color: var(--ink); }
+#status { pointer-events: none; position: fixed; right: 15px; bottom: 15px; max-width: calc(100vw - 30px); padding: 10px 14px; border: 2px solid var(--ink); box-shadow: 4px 4px var(--ink); background: var(--cyan); color: var(--ink); }
 dialog { background: var(--cream); color: var(--ink); border: 3px solid var(--ink); box-shadow: 6px 6px var(--ink); max-width: min(92vw, 445px); }
 dialog::backdrop { background: #18172fc9; }
 dialog p, dialog dl { margin: 15px 0; }
@@ -134,12 +134,13 @@ dialog dd { margin: 0; text-align: right; }
   #upgrades { gap: 3px; }
   .upgrade { grid-template-columns: 56px minmax(0, 1fr) 88px; min-height: 78px; gap: 8px; font-size: 13px; }
   .upgrade .arcade { min-height: 47px; }
-  .upgrade .price { display: block; font: 12px var(--mono); margin-top: 3px; }
+  .upgrade .price { overflow-wrap: anywhere; display: block; font: 12px var(--mono); margin-top: 3px; }
   .upgrade .mobile.owned { display: block; font-size: 11px; }
   .achievements { display: none; }
   .locked-secret { display: block; }
   .tile { aspect-ratio: 1.55; }
-  .tile .sprite { aspect-ratio: auto; height: 100%; min-height: 0; object-fit: contain; }
+  button.tile { background: var(--yellow); }
+  .tile .sprite { background: transparent; aspect-ratio: auto; height: 100%; min-height: 0; object-fit: contain; }
   footer { flex-wrap: wrap; background: var(--lavender); color: var(--ink); padding: 7px 9px; gap: 2px; margin: 14px 0 0; }
   footer nav button { color: var(--ink); }
 }

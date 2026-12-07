@@ -129,8 +129,10 @@ function renderCollection() {
     if (unlocked) {
       tile.type = "button";
       tile.dataset.skin = entry.image;
+      const equipped = game.skin === entry.image;
       tile.setAttribute("aria-label", "Equip " + entry.name);
-      tile.setAttribute("aria-pressed", String(game.skin === entry.image));
+      tile.setAttribute("aria-pressed", String(equipped));
+      if (equipped) tile.title = "Select again to equip Original Zookie";
       tile.innerHTML = `<img class="sprite" src="${asset(entry.image)}" alt="">`;
       tile.addEventListener("click", () => {
         game.skin = game.skin === entry.image ? "original" : entry.image;
