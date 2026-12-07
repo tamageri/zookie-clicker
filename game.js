@@ -123,6 +123,7 @@ function renderCollection() {
   collectionRoot.replaceChildren(...collectionEntries.map((entry) => {
     const unlocked = entry.available();
     const figure = document.createElement("figure");
+    if (!unlocked && entry.threshold) figure.className = "locked-secret";
     const tile = document.createElement(unlocked ? "button" : "div");
     tile.className = "tile";
     if (unlocked) {
@@ -152,7 +153,7 @@ function renderCollection() {
 function render() {
   const speed = rates();
   get("balance").textContent = displayScore(game.balance);
-  get("per-click").textContent = "+" + format(speed.click) + " / CLICK";
+  get("per-click").textContent = "+" + format(speed.click);
   get("per-second").textContent = "+" + format(speed.second) + " / SEC";
   get("high-score").textContent = "HIGH SCORE: " + format(game.high);
   rows.forEach((row, index) => {

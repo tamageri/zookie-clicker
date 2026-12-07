@@ -83,6 +83,7 @@ h3 { margin: 3px 0 10px; }
 #discovered { margin-bottom: 9px; }
 #collection { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px 9px; }
 figure { margin: 0; min-width: 0; }
+.locked-secret { display: none; }
 .tile { display: grid; place-items: center; width: 100%; aspect-ratio: 1; padding: 0; border: 2px solid var(--ink); background: var(--lavender); color: var(--ink); font: 15px var(--pixel); }
 button.tile[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 2px; }
 figcaption { text-transform: uppercase; font-size: 10px; line-height: 1.4; margin-top: 4px; overflow-wrap: anywhere; }
@@ -136,6 +137,7 @@ dialog dd { margin: 0; text-align: right; }
   .upgrade .price { display: block; font: 12px var(--mono); margin-top: 3px; }
   .upgrade .mobile.owned { display: block; font-size: 11px; }
   .achievements { display: none; }
+  .locked-secret { display: block; }
   .tile { aspect-ratio: 1.55; }
   .tile .sprite { aspect-ratio: auto; height: 100%; min-height: 0; object-fit: contain; }
   footer { flex-wrap: wrap; background: var(--lavender); color: var(--ink); padding: 7px 9px; gap: 2px; margin: 14px 0 0; }
