@@ -12,13 +12,6 @@ jobs:
       - run: |
           python3 -m http.server 8000 > /tmp/zookie-server.log 2>&1 &
           node work/browser-qa.cjs
-      - name: Print compressed review screenshots
-        run: |
-          for width in 1440 390; do
-            echo "REVIEW_START_${width}"
-            convert "/tmp/zookie-shots/${width}.png" -resize 50% -quality 58 jpg:- | base64 -w 120
-            echo "REVIEW_END_${width}"
-          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
