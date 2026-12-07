@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Click Zookie, buy upgrades, and discover secret Zookies in a retro arcade clicker.">
+<title>Zookie Clicker!</title>
+<link rel="stylesheet" href="styles.css">
+<script src="game.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="window"><b>ZOOKIE.EXE</b><span class="desktop">Microsoft Internet Zookplorer</span><span aria-hidden="true">_　[]　X</span></div>
+  <div class="masthead"><h1>ZOOKIE CLICKER!</h1><span class="desktop">FREE PLAY / V.01</span></div>
+  <div class="subhead"><p>THE INTERNET’S #1 ZOOKIE SIMULATOR</p><nav class="desktop" aria-label="Game controls"><button data-stats>Stats</button><button data-sound>Sound off</button><button data-save>Save</button></nav></div>
+  <div class="news"><strong class="desktop">!! BREAKING NEWS !!</strong> <span class="desktop">Local man becomes increasingly clickable.　 ///　 Zookie population reaches critical levels.</span><span class="mobile">NEWS: Zookie population rising.</span></div>
+</header>
+<main>
+  <section class="panel play" aria-labelledby="play-heading">
+    <h2 id="play-heading"><span class="desktop">01 / CLICK ZOOKIE</span><span class="mobile">01 / TAP ZOOKIE</span></h2>
+    <div class="inside">
+      <div class="score"><span>ZOOKIES COLLECTED</span><output id="balance" aria-label="Available Zookies" aria-live="off">000,000</output><div class="rates"><span id="per-click"></span><span id="per-second"></span></div></div>
+      <div class="stage">
+        <span class="spark pink" aria-hidden="true">*</span><span class="spark cyan" aria-hidden="true">*</span>
+        <button id="portrait" aria-label="Click Zookie"><img id="zookie" src="assets/original.png" alt=""></button>
+        <span id="pop" aria-hidden="true"></span>
+      </div>
+      <button id="click" class="arcade desktop">CLICK ZOOKIE!</button>
+      <p class="tap-hint mobile">TAP THE IMAGE TO EARN ZOOKIES</p>
+    </div>
+  </section>
+  <section class="panel shop" aria-labelledby="shop-heading">
+    <h2 id="shop-heading"><span class="desktop">03 / THE ZOOKIE SHOP</span><span class="mobile">02 / UPGRADE SHOP</span></h2>
+    <div class="inside"><div class="shop-caption"><span class="desktop">BUY MORE. CLICK LESS.</span><span class="mobile">BUY MORE. TAP LESS.</span><span class="desktop">OWNED</span></div><div id="upgrades"></div></div>
+  </section>
+  <section class="panel collection" aria-labelledby="collection-heading">
+    <h2 id="collection-heading"><span class="desktop">02 / ZOOKIEDOM</span><span class="mobile">03 / ZOOKIE COLLECTION</span></h2>
+    <div class="inside">
+      <h3 class="desktop">Your collection</h3><p id="discovered"></p>
+      <div id="collection"></div>
+      <div class="achievements"><h3>Achievements</h3>
+        <div class="achievement" id="first"><b>01　 FIRST CONTACT</b><small>Click Zookie for the first time.</small></div>
+        <div class="achievement" id="century"><b>02　 CENTURY CLUB</b><small>Collect 100 Zookies.</small></div>
+      </div>
+      <p id="next-secret"></p>
+    </div>
+  </section>
+</main>
+<footer>
+  <span id="autosave">AUTO-SAVE: ON</span><span class="desktop" id="high-score"></span>
+  <nav aria-label="More game controls"><button data-stats class="mobile">Stats</button><button data-sound class="mobile">Sound off</button><button id="reset">Reset game</button></nav>
+</footer>
+<p id="status" role="status" hidden></p>
+<dialog id="stats"><h2>Game stats</h2><dl id="stats-summary"></dl><form method="dialog"><button class="arcade">Close</button></form></dialog>
+<dialog id="reset-dialog"><h2>Reset game?</h2><p>This clears your score, upgrades and collection on this device.</p><form method="dialog"><button value="cancel" autofocus>Cancel</button> <button class="arcade" value="reset">Reset</button></form></dialog>
+</body>
+</html>
